@@ -1,0 +1,112 @@
+﻿@page
+@model WeldingMap.Analytics.Pages.Dashboard.Operadores14DiasModel
+
+
+<style>
+
+    thead th {
+        vertical-align: middle !important;
+        text-align: center;
+        height: 70px;
+        white-space: nowrap;
+    }
+
+    tbody td {
+        vertical-align: middle !important;
+    }
+
+</style>
+
+<div class="d-flex justify-content-between mb-3">
+
+    <a href="/Dashboard/Operadores7Dias"
+       class="btn btn-outline-secondary">
+        ◀ Anterior
+    </a>
+
+    <a href="/Dashboard/OperadoresMes"
+       class="btn btn-outline-primary">
+        Siguiente ▶
+    </a>
+
+</div>
+
+
+<div class="container-fluid px-3 mt-3">
+
+    <h1 class="dashboard-title">
+        Operadores - Últimos 14 días
+    </h1>
+
+    <div class="card shadow-lg">
+
+        <div class="card-header bg-dark text-white">
+
+            Operadores Activos
+
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-hover align-middle">
+
+                <thead>
+
+                    <tr>
+                        <th>Nómina</th>
+                        <th>Operador</th>
+                        <th>Soldaduras<br>(Totales)</th>
+                        <th>Puntos</th>
+                        <th>Rechazos<br>(Totales)</th>
+                        <th>Defectos<br>(Mapa+Colector)</th>
+                        <th>Fugas<br>(Mapa+Colector)</th>
+                        <th>Tubos<br>(Rechazos)</th>
+                        <th>Calidad %</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @foreach (var op in Model.Operadores)
+                    {
+                        <tr>
+                            <td>@op.Nomina</td>
+
+                            <td>@op.Nombre</td>
+
+                            <td class="text-center">@op.Soldaduras</td>
+                            <td class="text-center">@op.Puntos</td>
+                            <td class="text-center">@op.Rechazos</td>
+                            <td class="text-center">@op.Defectos</td>
+                            <td class="text-center">@op.Fugas</td>
+                            <td class="text-center">@op.RechazosTubo</td>
+                            <td class="text-center">@op.Calidad.ToString("0.0") %</td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <script>
+
+        setTimeout(function () {
+
+            window.location.href = "/Dashboard/OperadoresMes";
+
+        }, TIEMPO_ROTACION );
+
+    </script>
+
+}

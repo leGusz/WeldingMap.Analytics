@@ -1,0 +1,539 @@
+﻿
+@page
+@model WeldingMap.Analytics.Pages.Dashboard.HoyModel
+
+@functions {
+
+    string CalidadClass(double valor)
+    {
+        if (valor >= 95)
+            return "text-success";
+
+        if (valor >= 85)
+            return "text-warning";
+
+        return "text-danger";
+    }
+
+}
+
+<div class="d-flex justify-content-between mb-3">
+
+    <a href="/Dashboard/Produccion"
+       class="btn btn-outline-secondary">
+        ◀ Anterior
+    </a>
+
+    <a href="/Dashboard/Ultimos7Dias"
+       class="btn btn-outline-primary">
+        Siguiente ▶
+    </a>
+
+</div>
+
+<style>
+
+    body {
+        background: #eef1f4;
+    }
+
+    .dashboard-title {
+        font-size: 2.4rem;
+        font-weight: 900;
+        margin-bottom: 20px;
+    }
+
+    .dashboard-card {
+        border: none;
+        border-radius: 20px;
+        overflow: hidden;
+    }
+
+    .dashboard-header {
+        padding: 14px 18px;
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: white;
+    }
+
+    .card-body-custom {
+        padding: 18px;
+    }
+
+    .global-grid {
+        display: grid;
+        grid-template-columns: repeat(2,1fr);
+        gap: 14px;
+    }
+
+    .kpi-card {
+        background: #f8f9fa;
+        border-radius: 16px;
+        padding: 18px;
+        text-align: center;
+    }
+
+    .kpi-main {
+        grid-column: 1 / -1;
+    }
+
+    .kpi-title {
+        font-size: 1.3rem;
+        text-transform: uppercase;
+        color: #666;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .kpi-value-big {
+        font-size: 4.2rem;
+        font-weight: 900;
+        line-height: 1;
+    }
+
+    .kpi-value {
+        font-size: 2.4rem;
+        font-weight: 800;
+        line-height: 1;
+    }
+
+    .mini-grid {
+        display: grid;
+        grid-template-columns: repeat(2,1fr);
+        gap: 10px;
+    }
+
+    .mini-kpi {
+        background: #f8f9fa;
+        border-radius: 14px;
+        padding: 16px;
+        text-align: center;
+    }
+
+    .mini-kpi-main {
+        grid-column: 1 / -1;
+    }
+
+    .mini-kpi-title {
+        font-size: 1rem;
+        text-transform: uppercase;
+        color: #777;
+        font-weight: 700;
+        margin-bottom: 4px;
+    }
+
+    .mini-kpi-value {
+        font-size: 2rem;
+        font-weight: 800;
+        line-height: 1;
+    }
+
+</style>
+
+<div class="container-fluid px-3 mt-3">
+
+    <h1 class="dashboard-title">
+        Dashboard de Soldaduras (Hoy)
+    </h1>
+
+    <div class="row g-3">
+
+        <!-- GLOBAL -->
+        <div class="col-12 col-xxl-6">
+
+            <div class="card shadow-lg dashboard-card h-100">
+
+                <div class="dashboard-header"
+                     style="background:#76B900;">
+                    Global Hoy
+                </div>
+
+                <div class="card-body card-body-custom">
+
+                    <div class="global-grid">
+
+                        <div class="kpi-card kpi-main">
+
+                            <div class="kpi-title">
+                                Calidad Global
+                            </div>
+
+                            <div class="kpi-value-big @CalidadClass(Model.CalidadGlobalHoy)">
+                                @Model.CalidadGlobalHoy.ToString("0.0") %
+                            </div>
+
+                        </div>
+
+                        <div class="kpi-card">
+                            <div class="kpi-title">Soldaduras</div>
+                            <div class="kpi-value text-primary">
+                                @Model.SoldadurasGlobalHoy
+                            </div>
+                        </div>
+
+                        <div class="kpi-card">
+                            <div class="kpi-title">Rechazos</div>
+                            <div class="kpi-value text-danger">
+                                @Model.RechazosGlobalHoy
+                            </div>
+                        </div>
+
+                        <div class="kpi-card">
+                            <div class="kpi-title">Defectos</div>
+                            <div class="kpi-value text-dark">
+                                @Model.RechazosGlobalAHoy
+                            </div>
+                        </div>
+
+                        <div class="kpi-card">
+                            <div class="kpi-title">Fugas</div>
+                            <div class="kpi-value text-dark">
+                                @Model.RechazosGlobalBHoy
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- MAPA -->
+        <div class="col-12 col-md-4 col-xxl-2">
+
+            <div class="card shadow-lg dashboard-card h-100">
+
+                <div class="dashboard-header"
+                     style="background:#1f1f1f;">
+                    Mapa
+                </div>
+
+                <div class="card-body card-body-custom">
+
+                    <div class="mini-grid">
+
+                        <div class="mini-kpi mini-kpi-main">
+
+                            <div class="mini-kpi-title">
+                                Calidad %
+                            </div>
+
+                            <div class="mini-kpi-value @CalidadClass(Model.CalidadMapaHoy)">
+                                @Model.CalidadMapaHoy.ToString("0")
+                            </div>
+
+                        </div>
+
+                        <div class="mini-kpi">
+                            <div class="mini-kpi-title">Soldadura</div>
+                            <div class="mini-kpi-value text-primary">
+                                @Model.SoldadurasHoy
+                            </div>
+                        </div>
+
+                        <div class="mini-kpi">
+                            <div class="mini-kpi-title">Rechazos</div>
+                            <div class="mini-kpi-value text-danger">
+                                @Model.RechazadasHoy
+                            </div>
+                        </div>
+
+                        <div class="mini-kpi">
+                            <div class="mini-kpi-title">Defectos</div>
+                            <div class="mini-kpi-value text-dark">
+                                @Model.RechazosAHoy
+                            </div>
+                        </div>
+
+                        <div class="mini-kpi">
+                            <div class="mini-kpi-title">Fugas</div>
+                            <div class="mini-kpi-value text-dark">
+                                @Model.RechazosBHoy
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- COLECTOR -->
+        <div class="col-12 col-md-4 col-xxl-2">
+
+            <div class="card shadow-lg dashboard-card h-100">
+
+                <div class="dashboard-header"
+                     style="background:#1f1f1f;">
+                    Colector
+                </div>
+
+                <div class="card-body card-body-custom">
+
+                    <div class="mini-grid">
+
+                        <div class="mini-kpi mini-kpi-main">
+
+                            <div class="mini-kpi-title">
+                                Calidad %
+                            </div>
+
+                            <div class="mini-kpi-value @CalidadClass(Model.CalidadColectorHoy)">
+                                @Model.CalidadColectorHoy.ToString("0")
+                            </div>
+
+                        </div>
+
+                        <div class="mini-kpi">
+                            <div class="mini-kpi-title">Soldadura</div>
+                            <div class="mini-kpi-value text-primary">
+                                @Model.SoldadurasColectorHoy
+                            </div>
+                        </div>
+
+                        <div class="mini-kpi">
+                            <div class="mini-kpi-title">Rechazos</div>
+                            <div class="mini-kpi-value text-danger">
+                                @Model.RechazosColectorHoy
+                            </div>
+                        </div>
+
+                        <div class="mini-kpi">
+                            <div class="mini-kpi-title">Defectos</div>
+                            <div class="mini-kpi-value text-dark">
+                                @Model.RechazosColectorAHoy
+                            </div>
+                        </div>
+
+                        <div class="mini-kpi">
+                            <div class="mini-kpi-title">Fugas</div>
+                            <div class="mini-kpi-value text-dark">
+                                @Model.RechazosColectorBHoy
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- TUBOS -->
+        <div class="col-12 col-md-4 col-xxl-2">
+
+            <div class="card shadow-lg dashboard-card h-100">
+
+                <div class="dashboard-header"
+                     style="background:#1f1f1f;">
+                    Tubos
+                </div>
+
+                <div class="card-body card-body-custom">
+
+                    <div class="mini-grid">
+
+                        <div class="mini-kpi mini-kpi-main">
+
+                            <div class="mini-kpi-title">
+                                Calidad %
+                            </div>
+
+                            <div class="mini-kpi-value @CalidadClass(Model.CalidadTuboHoy)">
+                                @Model.CalidadTuboHoy.ToString("0")
+                            </div>
+
+                        </div>
+
+                        <div class="mini-kpi">
+                            <div class="mini-kpi-title">Soldadura</div>
+                            <div class="mini-kpi-value text-primary">
+                                @Model.SoldadurasTuboHoy
+                            </div>
+                        </div>
+
+                        <div class="mini-kpi">
+                            <div class="mini-kpi-title">Rechazos</div>
+                            <div class="mini-kpi-value text-danger">
+                                @Model.RechazosTuboHoy
+                            </div>
+                        </div>
+
+                        <div class="mini-kpi">
+                            <div class="mini-kpi-title">Defectos</div>
+                            <div class="mini-kpi-value text-dark">
+                                @Model.RechazosTuboAHoy
+                            </div>
+                        </div>
+
+                        <div class="mini-kpi">
+                            <div class="mini-kpi-title">Fugas</div>
+                            <div class="mini-kpi-value text-dark">
+                                @Model.RechazosTuboBHoy
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<!-- GRAFICA -->
+<div class="row g-3 mt-1">
+
+    <div class="col-12">
+
+        <div class="card shadow-lg dashboard-card">
+
+            <div class="dashboard-header"
+                 style="background:#1f1f1f;">
+                Producción por Hora
+            </div>
+
+            <div class="card-body">
+
+                <div id="produccionHoraChart"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <script>
+
+        const horas =
+            @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Horas));
+
+        const produccion =
+            @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.ProduccionHora));
+
+        var options = {
+
+            chart: {
+
+                type: 'area',
+
+                height: 380,
+
+                toolbar: {
+                    show: false
+                }
+
+            },
+
+            series: [{
+
+                name: 'Producción Global',
+                data: produccion
+
+            }],
+
+            title: {
+
+                text: 'Producción Global por Hora',
+                align: 'left',
+
+                style: {
+
+                    fontSize: '20px',
+                    fontWeight: '700'
+
+                }
+
+            },
+
+            xaxis: {
+
+                categories: horas,
+
+                labels: {
+
+                    style: {
+
+                        fontSize: '14px',
+                        fontWeight: 600
+
+                    }
+
+                }
+
+            },
+
+            yaxis: {
+
+                title: {
+
+                    text: 'Soldaduras',
+
+                    style: {
+
+                        fontSize: '18px',
+                        fontWeight: 700
+
+                    }
+
+                }
+
+            },
+
+            stroke: {
+
+                curve: 'smooth',
+                width: 4
+
+            },
+
+            dataLabels: {
+
+                enabled: true,
+
+                style: {
+
+                    fontSize: '16px',
+                    fontWeight: '700'
+
+                }
+
+            },
+
+            colors: ['#76B900'],
+
+            tooltip: {
+                theme: 'dark'
+            }
+
+        };
+
+        var chart = new ApexCharts(
+            document.querySelector("#produccionHoraChart"),
+            options
+        );
+
+        chart.render();
+
+        //Auto Scroll
+        setTimeout(function () {
+
+            window.location.href = "/Dashboard/Ultimos7Dias";
+
+        }, TIEMPO_ROTACION );
+    </script>
+
+}
+

@@ -1,0 +1,28 @@
+## Visual Studio
+.vs/
+bin/
+obj/
+
+## User files
+*.user
+*.suo
+
+## Build folders
+Debug/
+Release/
+
+## Otros temporales
+*.cache
+
+## Logs
+*.log
+
+## Publicaciones
+publish/
+Publish/
+
+## Rider
+.idea/
+
+## Archivos locales de desarrollo
+appsettings.Development.json

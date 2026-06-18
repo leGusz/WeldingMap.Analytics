@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36908.2
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WeldingMap.Analytics", "WeldingMap.Analytics.csproj", "{6CC7160C-4ED5-44C2-A5C2-C5C149931052}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WeldingMap.Core", "..\..\WeldingMap\WeldingMap.Core\WeldingMap.Core.csproj", "{00443FB3-4C58-CB7F-04C2-FCD759C7DF50}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WeldingMap.Data", "..\..\WeldingMap\WeldingMap.Data\WeldingMap.Data.csproj", "{547DD158-03DA-BABE-0061-8B1AEE1097B4}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{6CC7160C-4ED5-44C2-A5C2-C5C149931052}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6CC7160C-4ED5-44C2-A5C2-C5C149931052}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6CC7160C-4ED5-44C2-A5C2-C5C149931052}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6CC7160C-4ED5-44C2-A5C2-C5C149931052}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00443FB3-4C58-CB7F-04C2-FCD759C7DF50}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00443FB3-4C58-CB7F-04C2-FCD759C7DF50}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00443FB3-4C58-CB7F-04C2-FCD759C7DF50}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00443FB3-4C58-CB7F-04C2-FCD759C7DF50}.Release|Any CPU.Build.0 = Release|Any CPU
+		{547DD158-03DA-BABE-0061-8B1AEE1097B4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{547DD158-03DA-BABE-0061-8B1AEE1097B4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{547DD158-03DA-BABE-0061-8B1AEE1097B4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{547DD158-03DA-BABE-0061-8B1AEE1097B4}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {1B6B7C2F-19F6-4F42-9CD2-E163D41A9063}
+	EndGlobalSection
+EndGlobal
